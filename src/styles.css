@@ -1,0 +1,192 @@
+:root {
+  color-scheme: dark;
+  --bg: radial-gradient(circle at top, #050b1a 10%, #020409 45%, #000000 100%);
+  --card: rgba(9, 16, 40, 0.7);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f5fcff;
+  --accent: #61f8ff;
+  font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-image: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.ambient-stars::before,
+.ambient-stars::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+  background-size: 120px 120px;
+  animation: drift 18s linear infinite;
+  opacity: 0.35;
+}
+
+.ambient-stars::after {
+  background-size: 90px 90px;
+  animation-duration: 28s;
+  opacity: 0.2;
+}
+
+.shell {
+  width: min(1100px, 100%);
+  backdrop-filter: blur(18px);
+  background-color: rgba(4, 7, 18, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  box-shadow: 0 25px 120px rgba(2, 17, 48, 0.8);
+  position: relative;
+}
+
+header .eyebrow {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+header h1 {
+  margin: 0.2rem 0;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+header .lede {
+  margin: 0;
+  max-width: 46ch;
+  color: rgba(245, 252, 255, 0.8);
+}
+
+.workbench {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, rgba(22, 32, 64, 0.9), rgba(9, 11, 24, 0.7));
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(1rem, 2vw, 1.8rem);
+  display: grid;
+  gap: 1.5rem;
+}
+
+#auroraCanvas {
+  width: 100%;
+  height: clamp(280px, 45vw, 520px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #050607;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.control-group {
+  background: rgba(12, 18, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.control-group label {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 45px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.control-group.buttons {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  transition: transform 0.25s ease, background 0.25s ease, border 0.25s ease;
+}
+
+button.primary {
+  background: linear-gradient(120deg, #7a5eff, #3dd9ff);
+  box-shadow: 0 10px 35px rgba(68, 148, 255, 0.5);
+}
+
+button.ghost {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.poetry {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-120px);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .control-group.buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}

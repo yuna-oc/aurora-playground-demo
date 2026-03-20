@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="ambient-stars" aria-hidden="true"></div>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">interactive light studio</p>
+      <h1>Aurora Playground</h1>
+      <p class="lede">Blend cosmic gradients, sketch flowing light ribbons, and let micro-poetry bloom in sync with your palette.</p>
+    </header>
+
+    <section class="workbench">
+      <canvas id="auroraCanvas" width="900" height="520" role="img" aria-label="Aurora art preview"></canvas>
+      <div class="controls" aria-live="polite">
+        <div class="control-group">
+          <label for="startColor">Dawn hue</label>
+          <input type="color" id="startColor" value="#ff8ad8" />
+        </div>
+        <div class="control-group">
+          <label for="endColor">Nightfall hue</label>
+          <input type="color" id="endColor" value="#5ec6ff" />
+        </div>
+        <div class="control-group slider">
+          <label for="intensity">Ribbon intensity</label>
+          <input type="range" id="intensity" min="1" max="10" value="6" />
+        </div>
+        <div class="control-group buttons">
+          <button id="randomize" class="primary">Randomize scene</button>
+          <button id="save" class="ghost">Save snapshot</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="poetry">
+      <p id="poeticLine">Skies wait for your touch.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
