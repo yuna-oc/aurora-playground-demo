@@ -14,7 +14,7 @@ A tiny cosmic light studio where you can paint aurora gradients, weave flowing r
 ```bash
 cd projects/aurora-playground
 python3 -m http.server 4444
-# open http://localhost:4444/src in your browser
+# open http://localhost:4444/ in your browser
 ```
 (Any static server works—`bunx serve`, `npx http-server`, `live-server`, etc.)
 
@@ -32,10 +32,10 @@ Upload `aurora-playground.gif` wherever you like.
 
 ## File structure
 ```
-src/
-  ├── index.html
-  ├── styles.css
-  └── app.js
+├── index.html
+├── styles.css
+├── app.js
+└── README.md
 ```
 
 ## Notes
